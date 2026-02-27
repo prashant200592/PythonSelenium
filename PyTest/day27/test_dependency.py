@@ -1,0 +1,24 @@
+import pytest
+
+class TestClass:
+
+    @pytest.mark.dependency()
+    def test_openApp(self):
+        assert False
+
+    @pytest.mark.dependency(depends=['TestClass::test_openApp'])
+    def test_login(self):
+        assert False
+
+    @pytest.mark.dependency(depends=['TestClass::test_login'])
+    def test_search(self):
+        assert True==True
+
+    @pytest.mark.dependency(depends=['TestClass::test_login','TestClass::test_search'])
+    def test_advancedsearch(self):
+        assert True==True
+
+    @pytest.mark.dependency(depends=['TestClass::test_login'])
+    def test_logout(self):
+        assert True==True
+
